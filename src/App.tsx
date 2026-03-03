@@ -227,6 +227,127 @@ function App() {
           </div>
         </div>
       </section>
+
+      <section className="testimonials">
+        <div className="testimonials-inner">
+          <h2 className="testimonials-heading">What others say about me</h2>
+          <div className="testimonials-track">
+            <article className="testimonial-card">
+              <p className="testimonial-text">
+                I was impressed by Prachi&apos;s ability to deal with even the toughest clients —
+                effortlessly. That skill often takes years to develop among consulting professionals,
+                but it seemed to come perfectly naturally to her.
+              </p>
+              <div className="testimonial-author">
+                <div className="testimonial-avatar" aria-hidden>KJ</div>
+                <div>
+                  <div className="testimonial-name">Keshav Jangid</div>
+                  <div className="testimonial-title">Founder | Engineer</div>
+                </div>
+              </div>
+            </article>
+            <article className="testimonial-card">
+              <p className="testimonial-text">
+                Prachi played a pivotal role across multiple products from research to
+                conceptualization. She turns ideas into visually compelling user-centered designs
+                and brings out the best in people through thoughtful collaboration.
+              </p>
+              <div className="testimonial-author">
+                <div className="testimonial-avatar" aria-hidden>PM</div>
+                <div>
+                  <div className="testimonial-name">Princi Malhan</div>
+                  <div className="testimonial-title">Product Manager</div>
+                </div>
+              </div>
+            </article>
+            <article className="testimonial-card">
+              <p className="testimonial-text">
+                At NOZL Prachi quickly grasped design principles and applied them with clarity and
+                intent. She proactively solved technical challenges, asked the right questions and
+                consistently delivered high-quality user-focused work on time.
+              </p>
+              <div className="testimonial-author">
+                <div className="testimonial-avatar" aria-hidden>AS</div>
+                <div>
+                  <div className="testimonial-name">Ashish Singh</div>
+                  <div className="testimonial-title">Quality Analyst</div>
+                </div>
+              </div>
+            </article>
+            <article className="testimonial-card">
+              <p className="testimonial-text">
+                Prachi brings creativity, initiative and strong collaboration to every project. Her
+                clear communication and problem-solving mindset made a real impact in our
+                cross-functional team. She&apos;s a true asset.
+              </p>
+              <div className="testimonial-author">
+                <div className="testimonial-avatar" aria-hidden>SK</div>
+                <div>
+                  <div className="testimonial-name">Sachin Kumar</div>
+                  <div className="testimonial-title">Full Stack Developer</div>
+                </div>
+              </div>
+            </article>
+            {/* duplicated for seamless loop */}
+            <article className="testimonial-card">
+              <p className="testimonial-text">
+                I was impressed by Prachi&apos;s ability to deal with even the toughest clients —
+                effortlessly. That skill often takes years to develop among consulting professionals,
+                but it seemed to come perfectly naturally to her.
+              </p>
+              <div className="testimonial-author">
+                <div className="testimonial-avatar" aria-hidden>KJ</div>
+                <div>
+                  <div className="testimonial-name">Keshav Jangid</div>
+                  <div className="testimonial-title">Founder | Engineer</div>
+                </div>
+              </div>
+            </article>
+            <article className="testimonial-card">
+              <p className="testimonial-text">
+                Prachi played a pivotal role across multiple products from research to
+                conceptualization. She turns ideas into visually compelling user-centered designs
+                and brings out the best in people through thoughtful collaboration.
+              </p>
+              <div className="testimonial-author">
+                <div className="testimonial-avatar" aria-hidden>PM</div>
+                <div>
+                  <div className="testimonial-name">Princi Malhan</div>
+                  <div className="testimonial-title">Product Manager</div>
+                </div>
+              </div>
+            </article>
+            <article className="testimonial-card">
+              <p className="testimonial-text">
+                At NOZL Prachi quickly grasped design principles and applied them with clarity and
+                intent. She proactively solved technical challenges, asked the right questions and
+                consistently delivered high-quality user-focused work on time.
+              </p>
+              <div className="testimonial-author">
+                <div className="testimonial-avatar" aria-hidden>AS</div>
+                <div>
+                  <div className="testimonial-name">Ashish Singh</div>
+                  <div className="testimonial-title">Quality Analyst</div>
+                </div>
+              </div>
+            </article>
+            <article className="testimonial-card">
+              <p className="testimonial-text">
+                Prachi brings creativity, initiative and strong collaboration to every project. Her
+                clear communication and problem-solving mindset made a real impact in our
+                cross-functional team. She&apos;s a true asset.
+              </p>
+              <div className="testimonial-author">
+                <div className="testimonial-avatar" aria-hidden>SK</div>
+                <div>
+                  <div className="testimonial-name">Sachin Kumar</div>
+                  <div className="testimonial-title">Full Stack Developer</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
