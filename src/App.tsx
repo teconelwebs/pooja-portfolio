@@ -6,76 +6,134 @@ function App() {
   const [avatarError, setAvatarError] = useState(false)
 
   return (
-    <section className="first-section">
-      {/* Navigation */}
-      <nav className="nav">
-        <div className="nav-brand">
-          <span>P :)</span>
-          <span className="nav-dot" aria-hidden />
-        </div>
+    <>
+      <section className="first-section">
+        {/* Navigation */}
+        <nav className="nav">
+          <div className="nav-brand">
+            <span>P :)</span>
+            <span className="nav-dot" aria-hidden />
+          </div>
 
-        <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#chat">Chat</a>
-          <a href="#resume">Resume</a>
-          <span className="nav-divider" aria-hidden />
-          <button type="button" className="nav-cta">Book a Call</button>
-        </div>
+          <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#chat">Chat</a>
+            <a href="#resume">Resume</a>
+            <span className="nav-divider" aria-hidden />
+            <button type="button" className="nav-cta">Book a Call</button>
+          </div>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-label="Toggle menu"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {menuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label="Toggle menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {menuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </nav>
+
+        {/* Hero */}
+        <div className="hero">
+          <div className="hero-visual">
+            {avatarError ? (
+              <div className="hero-avatar hero-avatar-placeholder" aria-hidden>
+                P
+              </div>
             ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              <img
+                src="/profile.jpg"
+                alt="Prachi Sharma"
+                className="hero-avatar"
+                onError={() => setAvatarError(true)}
+              />
             )}
-          </svg>
-        </button>
-      </nav>
+            <div className="hero-speech">You can call me P :)</div>
+          </div>
 
-      {/* Hero */}
-      <div className="hero">
-        <div className="hero-visual">
-          {avatarError ? (
-            <div className="hero-avatar hero-avatar-placeholder" aria-hidden>
-              P
-            </div>
-          ) : (
-            <img
-              src="/profile.jpg"
-              alt="Prachi Sharma"
-              className="hero-avatar"
-              onError={() => setAvatarError(true)}
-            />
-          )}
-          <div className="hero-speech">You can call me P :)</div>
+          <h1>Hey, I'm Prachi Sharma.</h1>
+          <p className="hero-tagline">
+            Your design partner, blending empathy, structure & clarity.
+          </p>
+          <p className="hero-desc">
+            Crafting user-first experiences across B2B, wellness & beyond.
+          </p>
+          <p className="hero-location">Currently based in India.</p>
+
+          <button type="button" className="hero-cta">
+            Let's Catch Up
+          </button>
+
+          <div className="hero-availability">
+            <span className="hero-availability-dot" aria-hidden />
+            <span>Available for new project</span>
+          </div>
         </div>
+      </section>
 
-        <h1>Hey, I'm Prachi Sharma.</h1>
-        <p className="hero-tagline">
-          Your design partner, blending empathy, structure & clarity.
-        </p>
-        <p className="hero-desc">
-          Crafting user-first experiences across B2B, wellness & beyond.
-        </p>
-        <p className="hero-location">Currently based in India.</p>
+      <section className="latest-work" id="work">
+        <div className="latest-work-inner">
+          <h2 className="latest-work-heading">My Latest Work</h2>
 
-        <button type="button" className="hero-cta">
-          Let's Catch Up
-        </button>
+          <div className="work-grid">
+            <article className="work-card">
+              <div className="work-card-image work-card-image--unfold">
+                <div className="work-badge">
+                  <span className="work-badge-label">Nov 2024</span>
+                </div>
+              </div>
+              <h3 className="work-card-title">Unfold: Designing Calm Through Chaos</h3>
+              <p className="work-card-subtitle">
+                3 Flows 5 Core Features 1 Unified Experience
+              </p>
+            </article>
 
-        <div className="hero-availability">
-          <span className="hero-availability-dot" aria-hidden />
-          <span>Available for new project</span>
+            <article className="work-card">
+              <div className="work-card-image work-card-image--system">
+                <div className="work-badge">
+                  <span className="work-badge-label">May 2023</span>
+                </div>
+              </div>
+              <h3 className="work-card-title">Zero to System in 21 Days</h3>
+              <p className="work-card-subtitle">
+                60% Fewer UI Inconsistencies, 2× Faster Handoff
+              </p>
+            </article>
+
+            <article className="work-card">
+              <div className="work-card-image work-card-image--wevolve">
+                <div className="work-badge">
+                  <span className="work-badge-label">Oct 2022</span>
+                </div>
+              </div>
+              <h3 className="work-card-title">Wevolve: From Silence to Support</h3>
+              <p className="work-card-subtitle">
+                Wireframing a Mental Wellness App for 20–30 Year Olds
+              </p>
+            </article>
+
+            <article className="work-card">
+              <div className="work-card-image work-card-image--listenloom">
+                <div className="work-badge work-badge--dark">
+                  <span className="work-badge-label">Coming Soon</span>
+                </div>
+              </div>
+              <h3 className="work-card-title">Listenloom: Design Audit for Scale</h3>
+              <p className="work-card-subtitle">
+                Untangling UX at ListenLoom
+              </p>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
 
