@@ -49,7 +49,7 @@ function App() {
               </div>
             ) : (
               <img
-                src="/profile.jpg"
+                src="/image.png"
                 alt="Prachi Sharma"
                 className="hero-avatar"
                 onError={() => setAvatarError(true)}
@@ -92,6 +92,12 @@ function App() {
                 <div className="work-badge">
                   <span className="work-badge-label">Nov 2024</span>
                 </div>
+                <svg className="work-card-icon" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+                  <path d="M20 40 Q40 20 60 40 T100 40" opacity="0.6" />
+                  <path d="M25 50 Q45 30 65 50 T95 50" opacity="0.4" />
+                  <circle cx="60" cy="40" r="12" opacity="0.5" />
+                  <path d="M30 65 L50 45 L70 55 L90 35" opacity="0.35" />
+                </svg>
               </div>
               <h3 className="work-card-title">Unfold: Designing Calm Through Chaos</h3>
               <p className="work-card-subtitle">
@@ -104,6 +110,14 @@ function App() {
                 <div className="work-badge">
                   <span className="work-badge-label">May 2023</span>
                 </div>
+                <svg className="work-card-icon work-card-icon--light" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
+                  <rect x="15" y="15" width="35" height="25" rx="2" opacity="0.5" />
+                  <rect x="70" y="15" width="35" height="25" rx="2" opacity="0.5" />
+                  <rect x="15" y="48" width="35" height="22" rx="2" opacity="0.4" />
+                  <rect x="70" y="48" width="35" height="22" rx="2" opacity="0.4" />
+                  <line x1="50" y1="27" x2="60" y2="27" opacity="0.6" />
+                  <line x1="50" y1="59" x2="60" y2="59" opacity="0.5" />
+                </svg>
               </div>
               <h3 className="work-card-title">Zero to System in 21 Days</h3>
               <p className="work-card-subtitle">
@@ -116,6 +130,12 @@ function App() {
                 <div className="work-badge">
                   <span className="work-badge-label">Oct 2022</span>
                 </div>
+                <svg className="work-card-icon" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+                  <path d="M60 15 C35 15 20 40 20 55 C20 65 35 72 60 72 C85 72 100 65 100 55 C100 40 85 15 60 15 Z" opacity="0.5" />
+                  <path d="M60 28 L60 58 M45 43 L75 43" opacity="0.4" />
+                  <path d="M95 25 Q105 40 95 55" opacity="0.35" />
+                  <circle cx="60" cy="43" r="8" opacity="0.3" />
+                </svg>
               </div>
               <h3 className="work-card-title">Wevolve: From Silence to Support</h3>
               <p className="work-card-subtitle">
@@ -128,6 +148,12 @@ function App() {
                 <div className="work-badge work-badge--dark">
                   <span className="work-badge-label">Coming Soon</span>
                 </div>
+                <svg className="work-card-icon work-card-icon--light" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
+                  <circle cx="55" cy="38" r="18" opacity="0.5" />
+                  <path d="M70 25 L85 10 L85 22 L70 38 L55 38" opacity="0.6" />
+                  <rect x="25" y="50" width="50" height="6" rx="1" opacity="0.4" />
+                  <rect x="25" y="60" width="35" height="6" rx="1" opacity="0.35" />
+                </svg>
               </div>
               <h3 className="work-card-title">Listenloom: Design Audit for Scale</h3>
               <p className="work-card-subtitle">
@@ -141,18 +167,38 @@ function App() {
       <section className="screens-strip" aria-hidden="true">
         <div className="screens-strip-inner">
           <div className="screens-strip-track">
-            <div className="screens-frame screens-frame--primary" />
-            <div className="screens-frame screens-frame--dark" />
-            <div className="screens-frame screens-frame--map" />
-            <div className="screens-frame screens-frame--soft" />
-            <div className="screens-frame screens-frame--accent" />
+            <div className="screens-frame screens-frame--primary">
+              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M12 36l8-24 4 12 4-12 8 24" strokeLinecap="round" strokeLinejoin="round" /><path d="M16 28h16" /></svg>
+            </div>
+            <div className="screens-frame screens-frame--dark">
+              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><rect x="8" y="8" width="14" height="14" rx="2" /><rect x="26" y="8" width="14" height="14" rx="2" /><rect x="8" y="26" width="14" height="14" rx="2" /><rect x="26" y="26" width="14" height="14" rx="2" /></svg>
+            </div>
+            <div className="screens-frame screens-frame--map">
+              <svg className="screens-frame-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M24 8v32M8 24h32" strokeDasharray="2 2" /><circle cx="24" cy="24" r="6" /></svg>
+            </div>
+            <div className="screens-frame screens-frame--soft">
+              <svg className="screens-frame-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><circle cx="24" cy="18" r="6" /><path d="M12 42c0-6.6 5.4-12 12-12s12 5.4 12 12" /></svg>
+            </div>
+            <div className="screens-frame screens-frame--accent">
+              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M24 4l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12L24 4z" /></svg>
+            </div>
 
             {/* duplicated for seamless loop */}
-            <div className="screens-frame screens-frame--primary" />
-            <div className="screens-frame screens-frame--dark" />
-            <div className="screens-frame screens-frame--map" />
-            <div className="screens-frame screens-frame--soft" />
-            <div className="screens-frame screens-frame--accent" />
+            <div className="screens-frame screens-frame--primary">
+              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M12 36l8-24 4 12 4-12 8 24" strokeLinecap="round" strokeLinejoin="round" /><path d="M16 28h16" /></svg>
+            </div>
+            <div className="screens-frame screens-frame--dark">
+              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><rect x="8" y="8" width="14" height="14" rx="2" /><rect x="26" y="8" width="14" height="14" rx="2" /><rect x="8" y="26" width="14" height="14" rx="2" /><rect x="26" y="26" width="14" height="14" rx="2" /></svg>
+            </div>
+            <div className="screens-frame screens-frame--map">
+              <svg className="screens-frame-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M24 8v32M8 24h32" strokeDasharray="2 2" /><circle cx="24" cy="24" r="6" /></svg>
+            </div>
+            <div className="screens-frame screens-frame--soft">
+              <svg className="screens-frame-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><circle cx="24" cy="18" r="6" /><path d="M12 42c0-6.6 5.4-12 12-12s12 5.4 12 12" /></svg>
+            </div>
+            <div className="screens-frame screens-frame--accent">
+              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M24 4l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12L24 4z" /></svg>
+            </div>
           </div>
         </div>
       </section>
@@ -179,12 +225,24 @@ function App() {
           </div>
 
           <div className="about-photos-row" aria-hidden="true">
-            <div className="about-photo about-photo--warm" />
-            <div className="about-photo about-photo--dessert" />
-            <div className="about-photo about-photo--workspace" />
-            <div className="about-photo about-photo--city" />
-            <div className="about-photo about-photo--watch" />
-            <div className="about-photo about-photo--evening" />
+            <div className="about-photo about-photo--warm">
+              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1" /><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /><line x1="6" y1="1" x2="6" y2="4" /><line x1="10" y1="1" x2="10" y2="4" /><line x1="14" y1="1" x2="14" y2="4" /></svg>
+            </div>
+            <div className="about-photo about-photo--dessert">
+              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" /></svg>
+            </div>
+            <div className="about-photo about-photo--workspace">
+              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+            </div>
+            <div className="about-photo about-photo--city">
+              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>
+            </div>
+            <div className="about-photo about-photo--watch">
+              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+            </div>
+            <div className="about-photo about-photo--evening">
+              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z" /></svg>
+            </div>
           </div>
         </div>
       </section>
