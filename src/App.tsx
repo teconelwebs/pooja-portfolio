@@ -58,14 +58,18 @@ function App() {
             <div className="hero-speech">You can call me P :)</div>
           </div>
 
-          <h1>Hey, I'm Prachi Sharma.</h1>
+          <h1>Hey, I&apos;m Prachi Sharma.</h1>
+          <p className="hero-role">Product Designer</p>
           <p className="hero-tagline">
-            Your design partner, blending empathy, structure & clarity.
+            Product Designer with 4.8 years of experience designing intuitive, user-centric
+            experiences in fast-paced, product-driven tech environments.
           </p>
           <p className="hero-desc">
-            Crafting user-first experiences across B2B, wellness & beyond.
+            Specialized in wellness, mental health, and habit-forming apps — with a strong focus on
+            craft, collaboration, and simplifying complex systems into meaningful, human-centered
+            solutions.
           </p>
-          <p className="hero-location">Currently based in India.</p>
+          <p className="hero-location">Vaishali Nagar, Jaipur, Rajasthan</p>
 
           <button type="button" className="hero-cta">
             Let's Catch Up
@@ -159,13 +163,14 @@ function App() {
 
           <div className="about-more-body">
             <p>
-              I&apos;m Prachi, a UX/UI designer with a thing for pixels, purpose, and people. I&apos;ve
-              worked on apps that support wellness, mental health, and everyday habits, and I obsess
-              over making things intuitive and beautiful.
+              I&apos;m Prachi, a Product Designer with a thing for pixels, purpose, and people.
+              I&apos;ve worked on apps that support wellness, mental health, and everyday habits, and
+              I obsess over making things intuitive and beautiful.
             </p>
             <p>
               From decoding stress through expert-led systems to tracking steps with joy, I believe
-              good design should make your day smoother without trying too hard.
+              good design should make your day smoother without trying too hard. I bring clarity,
+              collaboration, and craft to every project.
             </p>
             <p>
               Outside of design, you&apos;ll find me experimenting with moka pot brews, painting in
@@ -184,44 +189,95 @@ function App() {
         </div>
       </section>
 
-      <section className="journey">
+      <section className="journey" id="resume">
         <div className="journey-inner">
-          <h2 className="journey-heading">My Journey</h2>
+          <h2 className="journey-heading">Experience</h2>
 
           <div className="journey-list">
-            <div className="journey-row">
-              <div className="journey-time">2025 - Present</div>
-              <div className="journey-role">Member of</div>
-              <div className="journey-tag journey-tag--mint">
-                <span className="journey-tag-dot" />
-                <span>Miniature</span>
+            <div className="journey-item">
+              <div className="journey-row">
+                <div className="journey-time">Nov 2022 - Present</div>
+                <div className="journey-role">Product Designer at</div>
+                <div className="journey-tag journey-tag--soft">
+                  <span className="journey-tag-dot" />
+                  <span>Truworth Wellness</span>
+                </div>
               </div>
+              <p className="journey-desc">
+                Truworth, India&apos;s leading Care &amp; Wellbeing Solutions Company, brings over 5 years
+                of experience in the industry and has successfully implemented wellness programs at
+                many top organizations across India. Our mission is to offer businesses a competitive
+                advantage by fostering a comprehensive culture of health and wellbeing.
+              </p>
             </div>
-
-            <div className="journey-row">
-              <div className="journey-time">2023 - 2025</div>
-              <div className="journey-role">Product Designer at</div>
-              <div className="journey-tag journey-tag--soft">
-                <span className="journey-tag-dot" />
-                <span>Truworth Wellness</span>
+            <div className="journey-item">
+              <div className="journey-row">
+                <div className="journey-time">Apr 2021 - Nov 2022</div>
+                <div className="journey-role">Graphic Designer at</div>
+                <div className="journey-tag journey-tag--dark">
+                  <span className="journey-tag-dot" />
+                  <span>Purgesoft</span>
+                </div>
               </div>
+              <p className="journey-desc">
+                Purgesoft is a software development company with delivery centers based in India, and
+                it boasts a global presence.
+              </p>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="journey-row">
-              <div className="journey-time">2021 - 2023</div>
-              <div className="journey-role">UI/UX Designer at</div>
-              <div className="journey-tag journey-tag--dark">
-                <span className="journey-tag-dot" />
-                <span>Innovative Aviation</span>
-              </div>
+      <section className="education">
+        <div className="education-inner">
+          <h2 className="education-heading">Education</h2>
+          <div className="education-grid">
+            <article className="education-card">
+              <h3 className="education-degree">Bachelor of Design</h3>
+              <p className="education-school">TGC Animation Multimedia, Jaipur</p>
+              <p className="education-meta">2019 - 2021 · Malviya Nagar, Jaipur, Rajasthan</p>
+            </article>
+            <article className="education-card">
+              <h3 className="education-degree">Master of Commerce</h3>
+              <p className="education-school">Pandit Deendayal Upadhyaya Shekhawati University, Rajasthan</p>
+              <p className="education-meta">2015 - 2018</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="skills-section">
+        <div className="skills-inner">
+          <h2 className="skills-heading">Skills</h2>
+          <div className="skills-grid">
+            <div className="skills-block">
+              <h3 className="skills-subhead">Soft skills</h3>
+              <ul className="skills-dots">
+                <li><span className="skills-label">Communication</span><span className="skills-dot-row"><span className="filled" /><span className="filled" /><span className="filled" /><span className="filled" /></span></li>
+                <li><span className="skills-label">Teamwork</span><span className="skills-dot-row"><span className="filled" /><span className="filled" /><span className="filled" /><span className="empty" /></span></li>
+                <li><span className="skills-label">Meeting deadlines</span><span className="skills-dot-row"><span className="filled" /><span className="filled" /><span className="filled" /><span className="empty" /></span></li>
+                <li><span className="skills-label">Critical thinking</span><span className="skills-dot-row"><span className="filled" /><span className="filled" /><span className="filled" /><span className="filled" /></span></li>
+              </ul>
             </div>
-
-            <div className="journey-row">
-              <div className="journey-time">2020</div>
-              <div className="journey-role">Design Intern at</div>
-              <div className="journey-tag journey-tag--purple">
-                <span className="journey-tag-dot" />
-                <span>CreateBytes</span>
+            <div className="skills-block">
+              <h3 className="skills-subhead">Key skills</h3>
+              <ul className="skills-tools">
+                <li>Figma</li>
+                <li>Adobe Photoshop</li>
+                <li>Adobe Illustrator</li>
+              </ul>
+            </div>
+            <div className="skills-block">
+              <h3 className="skills-subhead">Language</h3>
+              <div className="skills-lang">
+                <div className="skills-lang-row">
+                  <span className="skills-lang-name">Hindi</span>
+                  <span className="skills-lang-bar"><span className="skills-lang-fill" style={{ width: '80%' }} /></span>
+                </div>
+                <div className="skills-lang-row">
+                  <span className="skills-lang-name">English</span>
+                  <span className="skills-lang-bar"><span className="skills-lang-fill" style={{ width: '72%' }} /></span>
+                </div>
               </div>
             </div>
           </div>
@@ -360,9 +416,16 @@ function App() {
           <p className="catch-up-cta">
             Want to see more? Drop a message or call — I&apos;d love to connect.
           </p>
+          <div className="catch-up-contact">
+            <a href="mailto:Prachi6376sharma@gmail.com" className="catch-up-email">Prachi6376sharma@gmail.com</a>
+            <span className="catch-up-sep">·</span>
+            <a href="tel:+916376478301" className="catch-up-phone">637-647-8301</a>
+            <span className="catch-up-sep">·</span>
+            <span className="catch-up-loc">Vaishali Nagar, Jaipur, Rajasthan</span>
+          </div>
           <div className="catch-up-buttons">
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/916376478301"
               target="_blank"
               rel="noopener noreferrer"
               className="catch-up-btn catch-up-btn--whatsapp"
@@ -372,7 +435,7 @@ function App() {
               </svg>
               WhatsApp
             </a>
-            <a href="tel:+919876543210" className="catch-up-btn catch-up-btn--call">
+            <a href="tel:+916376478301" className="catch-up-btn catch-up-btn--call">
               <svg className="catch-up-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
               </svg>
