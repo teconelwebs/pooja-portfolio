@@ -133,6 +133,25 @@ function App() {
           </div>
         </div>
       </section>
+
+      <section className="screens-strip" aria-hidden="true">
+        <div className="screens-strip-inner">
+          <div className="screens-strip-track">
+            <div className="screens-frame screens-frame--primary" />
+            <div className="screens-frame screens-frame--dark" />
+            <div className="screens-frame screens-frame--map" />
+            <div className="screens-frame screens-frame--soft" />
+            <div className="screens-frame screens-frame--accent" />
+
+            {/* duplicated for seamless loop */}
+            <div className="screens-frame screens-frame--primary" />
+            <div className="screens-frame screens-frame--dark" />
+            <div className="screens-frame screens-frame--map" />
+            <div className="screens-frame screens-frame--soft" />
+            <div className="screens-frame screens-frame--accent" />
+          </div>
+        </div>
+      </section>
     </>
   )
 }
