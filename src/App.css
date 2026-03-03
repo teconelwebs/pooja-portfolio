@@ -920,3 +920,41 @@
     justify-content: center;
   }
 }
+
+/* ----- Footer ----- */
+.site-footer {
+  background: #2d2d2d;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.site-footer-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.site-footer-copy {
+  font-size: 0.9rem;
+  color: #d1d5db;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer-links {
+  font-size: 0.9rem;
+  color: #d1d5db;
+}
+
+.site-footer-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.site-footer-links a:hover {
+  color: #fff;
+}
+
+.site-footer-dot {
+  margin: 0 0.4rem;
+  color: #9ca3af;
+}

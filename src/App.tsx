@@ -381,6 +381,23 @@ function App() {
           </div>
         </div>
       </section>
+
+      <footer className="site-footer">
+        <div className="site-footer-inner">
+          <p className="site-footer-copy">
+            Copyright © 2025 Prachi Sharma. All rights reserved.
+          </p>
+          <p className="site-footer-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">Linkedin</a>
+            <span className="site-footer-dot" aria-hidden>·</span>
+            <a href="https://behance.net" target="_blank" rel="noopener noreferrer">Behance</a>
+            <span className="site-footer-dot" aria-hidden>·</span>
+            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a>
+            <span className="site-footer-dot" aria-hidden>·</span>
+            <a href="https://medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
+          </p>
+        </div>
+      </footer>
     </>
   )
 }
