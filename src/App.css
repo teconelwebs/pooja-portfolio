@@ -829,3 +829,94 @@
     max-width: 260px;
   }
 }
+
+/* ----- Let's catch up ----- */
+.catch-up {
+  background: #f0f0f0;
+  padding: 3.5rem 1.5rem 4.5rem;
+}
+
+.catch-up-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.catch-up-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.catch-up-intro {
+  font-size: 0.98rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.catch-up-cta {
+  font-size: 0.98rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.catch-up-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.catch-up-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.catch-up-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.catch-up-btn-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.catch-up-btn--whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+
+.catch-up-btn--whatsapp:hover {
+  background: #20bd5a;
+}
+
+.catch-up-btn--call {
+  background: #333;
+  color: #fff;
+}
+
+.catch-up-btn--call:hover {
+  background: #222;
+}
+
+@media (max-width: 480px) {
+  .catch-up-buttons {
+    flex-direction: column;
+  }
+
+  .catch-up-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
