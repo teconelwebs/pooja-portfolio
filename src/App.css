@@ -613,3 +613,116 @@
     display: none;
   }
 }
+
+/* ----- Journey section ----- */
+.journey {
+  background: #ffffff;
+  padding: 3.5rem 1.5rem 4.25rem;
+}
+
+.journey-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.journey-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.journey-list {
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.journey-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr auto;
+  align-items: center;
+  padding: 0.9rem 0.5rem;
+  column-gap: 1.5rem;
+}
+
+.journey-row:not(:last-child) {
+  border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+}
+
+.journey-time {
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.journey-role {
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.journey-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow:
+    0 10px 25px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+
+.journey-tag-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.journey-tag--mint {
+  background: linear-gradient(135deg, #ccfbf1, #a5f3fc);
+  color: #0f172a;
+}
+
+.journey-tag--soft {
+  background: linear-gradient(135deg, #e0f2fe, #f5f3ff);
+  color: #1f2937;
+}
+
+.journey-tag--dark {
+  background: linear-gradient(135deg, #111827, #020617);
+  color: #f9fafb;
+}
+
+.journey-tag--purple {
+  background: linear-gradient(135deg, #f5d0fe, #a855f7);
+  color: #1e1b4b;
+}
+
+@media (max-width: 768px) {
+  .journey {
+    padding: 3.25rem 1.25rem 3.75rem;
+  }
+
+  .journey-row {
+    grid-template-columns: 1.2fr 1.8fr;
+    row-gap: 0.4rem;
+  }
+
+  .journey-tag {
+    justify-self: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .journey-row {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+  }
+
+  .journey-time {
+    font-size: 0.88rem;
+  }
+}

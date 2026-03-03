@@ -183,6 +183,50 @@ function App() {
           </div>
         </div>
       </section>
+
+      <section className="journey">
+        <div className="journey-inner">
+          <h2 className="journey-heading">My Journey</h2>
+
+          <div className="journey-list">
+            <div className="journey-row">
+              <div className="journey-time">2025 - Present</div>
+              <div className="journey-role">Member of</div>
+              <div className="journey-tag journey-tag--mint">
+                <span className="journey-tag-dot" />
+                <span>Miniature</span>
+              </div>
+            </div>
+
+            <div className="journey-row">
+              <div className="journey-time">2023 - 2025</div>
+              <div className="journey-role">Product Designer at</div>
+              <div className="journey-tag journey-tag--soft">
+                <span className="journey-tag-dot" />
+                <span>Truworth Wellness</span>
+              </div>
+            </div>
+
+            <div className="journey-row">
+              <div className="journey-time">2021 - 2023</div>
+              <div className="journey-role">UI/UX Designer at</div>
+              <div className="journey-tag journey-tag--dark">
+                <span className="journey-tag-dot" />
+                <span>Innovative Aviation</span>
+              </div>
+            </div>
+
+            <div className="journey-row">
+              <div className="journey-time">2020</div>
+              <div className="journey-role">Design Intern at</div>
+              <div className="journey-tag journey-tag--purple">
+                <span className="journey-tag-dot" />
+                <span>CreateBytes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
