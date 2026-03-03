@@ -152,6 +152,37 @@ function App() {
           </div>
         </div>
       </section>
+
+      <section className="about-more" id="about">
+        <div className="about-more-inner">
+          <h2 className="about-more-heading">A little more about me</h2>
+
+          <div className="about-more-body">
+            <p>
+              I&apos;m Prachi, a UX/UI designer with a thing for pixels, purpose, and people. I&apos;ve
+              worked on apps that support wellness, mental health, and everyday habits, and I obsess
+              over making things intuitive and beautiful.
+            </p>
+            <p>
+              From decoding stress through expert-led systems to tracking steps with joy, I believe
+              good design should make your day smoother without trying too hard.
+            </p>
+            <p>
+              Outside of design, you&apos;ll find me experimenting with moka pot brews, painting in
+              bursts of color, or deep-diving into styling and self-expression.
+            </p>
+          </div>
+
+          <div className="about-photos-row" aria-hidden="true">
+            <div className="about-photo about-photo--warm" />
+            <div className="about-photo about-photo--dessert" />
+            <div className="about-photo about-photo--workspace" />
+            <div className="about-photo about-photo--city" />
+            <div className="about-photo about-photo--watch" />
+            <div className="about-photo about-photo--evening" />
+          </div>
+        </div>
+      </section>
     </>
   )
 }

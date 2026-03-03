@@ -504,3 +504,112 @@
     max-width: 240px;
   }
 }
+
+/* ----- About more section ----- */
+.about-more {
+  background: #f8f8f8;
+  padding: 3.5rem 1.5rem 4.5rem;
+}
+
+.about-more-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-more-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.about-more-body {
+  font-size: 0.98rem;
+  color: #4b5563;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.about-photos-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0 0.5rem;
+}
+
+.about-photo {
+  width: 90px;
+  height: 120px;
+  border-radius: 1.1rem;
+  box-shadow:
+    0 16px 40px rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+  background-size: cover;
+  background-position: center;
+  transform-origin: center bottom;
+}
+
+.about-photo--warm {
+  background-image: linear-gradient(135deg, #f97316, #facc15);
+  transform: translateY(10px) rotate(-6deg);
+}
+
+.about-photo--dessert {
+  background-image: linear-gradient(135deg, #fbbf24, #ef4444);
+  transform: translateY(18px) rotate(-3deg);
+}
+
+.about-photo--workspace {
+  background-image: linear-gradient(135deg, #38bdf8, #1d4ed8);
+  transform: translateY(6px);
+}
+
+.about-photo--city {
+  background-image: linear-gradient(135deg, #22c55e, #16a34a);
+  transform: translateY(18px) rotate(3deg);
+}
+
+.about-photo--watch {
+  background-image: linear-gradient(135deg, #e0f2fe, #1d4ed8);
+  transform: translateY(12px) rotate(5deg);
+}
+
+.about-photo--evening {
+  background-image: radial-gradient(circle at 0 0, #f97316, #4b0082 60%);
+  transform: translateY(0) rotate(8deg);
+}
+
+@media (max-width: 768px) {
+  .about-more {
+    padding: 3rem 1.25rem 3.75rem;
+  }
+
+  .about-photos-row {
+    gap: 0.7rem;
+  }
+
+  .about-photo {
+    width: 76px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 520px) {
+  .about-more-body {
+    font-size: 0.94rem;
+  }
+
+  .about-photos-row {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .about-photos-row::-webkit-scrollbar {
+    display: none;
+  }
+}
