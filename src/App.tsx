@@ -4,6 +4,21 @@ import './App.css'
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [avatarError, setAvatarError] = useState(false)
+  const workGallery = [
+    'work/1663925585011.jpg',
+    'work/1663925585040.png',
+    'work/1663925585026.png',
+    'work/1663925585056.png',
+    'work/1663925585078.png',
+    'work/1663925585098.png',
+    'work/1663925585118.png',
+    'work/1663925585136.jpeg',
+    'work/1663925585201.png',
+    'work/1663925585213.jpg',
+    'work/1 (1).jpg',
+    'work/Broucher in.jpg',
+    'work/Broucher out.jpg',
+  ]
 
   return (
     <>
@@ -88,117 +103,93 @@ function App() {
 
           <div className="work-grid">
             <article className="work-card">
-              <div className="work-card-image work-card-image--unfold">
-                <div className="work-badge">
-                  <span className="work-badge-label">Nov 2024</span>
+              <a
+                className="work-card-link"
+                href="https://www.figma.com/proto/hJmAqLO2mWD3Tr9ohmFQOw/work?node-id=2-9689&starting-point-node-id=2%3A9689"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="work-card-image work-card-image--unfold">
+                  <div className="work-badge">
+                    <span className="work-badge-label">Awareness</span>
+                  </div>
                 </div>
-                <svg className="work-card-icon" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                  <path d="M20 40 Q40 20 60 40 T100 40" opacity="0.6" />
-                  <path d="M25 50 Q45 30 65 50 T95 50" opacity="0.4" />
-                  <circle cx="60" cy="40" r="12" opacity="0.5" />
-                  <path d="M30 65 L50 45 L70 55 L90 35" opacity="0.35" />
-                </svg>
-              </div>
-              <h3 className="work-card-title">Unfold: Designing Calm Through Chaos</h3>
-              <p className="work-card-subtitle">
-                3 Flows 5 Core Features 1 Unified Experience
-              </p>
+                <h3 className="work-card-title">Stay Hydrated: Visual Awareness Poster</h3>
+                <p className="work-card-subtitle">
+                  Hydration tips with friendly illustration + clear hierarchy
+                </p>
+              </a>
             </article>
 
             <article className="work-card">
-              <div className="work-card-image work-card-image--system">
-                <div className="work-badge">
-                  <span className="work-badge-label">May 2023</span>
+              <a
+                className="work-card-link"
+                href="https://www.figma.com/proto/hJmAqLO2mWD3Tr9ohmFQOw/work?node-id=2-1541&t=YhimnAa7o8BkA6tW-1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="work-card-image work-card-image--system">
+                  <div className="work-badge">
+                    <span className="work-badge-label">Web App</span>
+                  </div>
                 </div>
-                <svg className="work-card-icon work-card-icon--light" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
-                  <rect x="15" y="15" width="35" height="25" rx="2" opacity="0.5" />
-                  <rect x="70" y="15" width="35" height="25" rx="2" opacity="0.5" />
-                  <rect x="15" y="48" width="35" height="22" rx="2" opacity="0.4" />
-                  <rect x="70" y="48" width="35" height="22" rx="2" opacity="0.4" />
-                  <line x1="50" y1="27" x2="60" y2="27" opacity="0.6" />
-                  <line x1="50" y1="59" x2="60" y2="59" opacity="0.5" />
-                </svg>
-              </div>
-              <h3 className="work-card-title">Zero to System in 21 Days</h3>
-              <p className="work-card-subtitle">
-                60% Fewer UI Inconsistencies, 2× Faster Handoff
-              </p>
+                <h3 className="work-card-title">Wellness Corner: Assessments Discovery</h3>
+                <p className="work-card-subtitle">
+                  Search + categories + “Recently Added” carousel experience
+                </p>
+              </a>
             </article>
 
             <article className="work-card">
-              <div className="work-card-image work-card-image--wevolve">
-                <div className="work-badge">
-                  <span className="work-badge-label">Oct 2022</span>
+              <a
+                className="work-card-link"
+                href="https://www.figma.com/proto/hJmAqLO2mWD3Tr9ohmFQOw/work?node-id=2-7940&t=EFQNzmhudjSmpK3I-1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="work-card-image work-card-image--wevolve">
+                  <div className="work-badge">
+                    <span className="work-badge-label">Events</span>
+                  </div>
                 </div>
-                <svg className="work-card-icon" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                  <path d="M60 15 C35 15 20 40 20 55 C20 65 35 72 60 72 C85 72 100 65 100 55 C100 40 85 15 60 15 Z" opacity="0.5" />
-                  <path d="M60 28 L60 58 M45 43 L75 43" opacity="0.4" />
-                  <path d="M95 25 Q105 40 95 55" opacity="0.35" />
-                  <circle cx="60" cy="43" r="8" opacity="0.3" />
-                </svg>
-              </div>
-              <h3 className="work-card-title">Wevolve: From Silence to Support</h3>
-              <p className="work-card-subtitle">
-                Wireframing a Mental Wellness App for 20–30 Year Olds
-              </p>
+                <h3 className="work-card-title">Upcoming Events: Health Care for Older Adults</h3>
+                <p className="work-card-subtitle">
+                  Event card UI with date, speaker, and online session details
+                </p>
+              </a>
             </article>
 
             <article className="work-card">
-              <div className="work-card-image work-card-image--listenloom">
-                <div className="work-badge work-badge--dark">
-                  <span className="work-badge-label">Coming Soon</span>
+              <a
+                className="work-card-link"
+                href="https://www.figma.com/proto/ASC7BSDYBIFQZ1R6MKguPu/hnm?node-id=2-20&t=xp8IEKhQrzGAU0rp-1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="work-card-image work-card-image--listenloom">
+                  <div className="work-badge work-badge--dark">
+                    <span className="work-badge-label">Mobile</span>
+                  </div>
                 </div>
-                <svg className="work-card-icon work-card-icon--light" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
-                  <circle cx="55" cy="38" r="18" opacity="0.5" />
-                  <path d="M70 25 L85 10 L85 22 L70 38 L55 38" opacity="0.6" />
-                  <rect x="25" y="50" width="50" height="6" rx="1" opacity="0.4" />
-                  <rect x="25" y="60" width="35" height="6" rx="1" opacity="0.35" />
-                </svg>
-              </div>
-              <h3 className="work-card-title">Listenloom: Design Audit for Scale</h3>
-              <p className="work-card-subtitle">
-                Untangling UX at ListenLoom
-              </p>
+                <h3 className="work-card-title">Hunger No More: Login Screen UI</h3>
+                <p className="work-card-subtitle">
+                  High-contrast auth layout with logo-first branding
+                </p>
+              </a>
             </article>
           </div>
         </div>
       </section>
 
-      <section className="screens-strip" aria-hidden="true">
-        <div className="screens-strip-inner">
-          <div className="screens-strip-track">
-            <div className="screens-frame screens-frame--primary">
-              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M12 36l8-24 4 12 4-12 8 24" strokeLinecap="round" strokeLinejoin="round" /><path d="M16 28h16" /></svg>
-            </div>
-            <div className="screens-frame screens-frame--dark">
-              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><rect x="8" y="8" width="14" height="14" rx="2" /><rect x="26" y="8" width="14" height="14" rx="2" /><rect x="8" y="26" width="14" height="14" rx="2" /><rect x="26" y="26" width="14" height="14" rx="2" /></svg>
-            </div>
-            <div className="screens-frame screens-frame--map">
-              <svg className="screens-frame-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M24 8v32M8 24h32" strokeDasharray="2 2" /><circle cx="24" cy="24" r="6" /></svg>
-            </div>
-            <div className="screens-frame screens-frame--soft">
-              <svg className="screens-frame-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><circle cx="24" cy="18" r="6" /><path d="M12 42c0-6.6 5.4-12 12-12s12 5.4 12 12" /></svg>
-            </div>
-            <div className="screens-frame screens-frame--accent">
-              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M24 4l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12L24 4z" /></svg>
-            </div>
-
-            {/* duplicated for seamless loop */}
-            <div className="screens-frame screens-frame--primary">
-              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M12 36l8-24 4 12 4-12 8 24" strokeLinecap="round" strokeLinejoin="round" /><path d="M16 28h16" /></svg>
-            </div>
-            <div className="screens-frame screens-frame--dark">
-              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><rect x="8" y="8" width="14" height="14" rx="2" /><rect x="26" y="8" width="14" height="14" rx="2" /><rect x="8" y="26" width="14" height="14" rx="2" /><rect x="26" y="26" width="14" height="14" rx="2" /></svg>
-            </div>
-            <div className="screens-frame screens-frame--map">
-              <svg className="screens-frame-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M24 8v32M8 24h32" strokeDasharray="2 2" /><circle cx="24" cy="24" r="6" /></svg>
-            </div>
-            <div className="screens-frame screens-frame--soft">
-              <svg className="screens-frame-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><circle cx="24" cy="18" r="6" /><path d="M12 42c0-6.6 5.4-12 12-12s12 5.4 12 12" /></svg>
-            </div>
-            <div className="screens-frame screens-frame--accent">
-              <svg className="screens-frame-icon screens-frame-icon--light" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M24 4l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12L24 4z" /></svg>
-            </div>
+      <section className="my-work" aria-label="My Work">
+        <div className="my-work-inner">
+          <h2 className="my-work-heading">My Work</h2>
+          <div className="my-work-grid">
+            {workGallery.map((src) => (
+              <figure key={src} className="my-work-item">
+                <img className="my-work-img" src={`/${encodeURI(src)}`} alt="" loading="lazy" />
+              </figure>
+            ))}
           </div>
         </div>
       </section>
@@ -342,122 +333,53 @@ function App() {
         </div>
       </section>
 
-      <section className="testimonials">
-        <div className="testimonials-inner">
-          <h2 className="testimonials-heading">What others say about me</h2>
-          <div className="testimonials-track">
-            <article className="testimonial-card">
-              <p className="testimonial-text">
-                I was impressed by Prachi&apos;s ability to deal with even the toughest clients —
-                effortlessly. That skill often takes years to develop among consulting professionals,
-                but it seemed to come perfectly naturally to her.
-              </p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar" aria-hidden>KJ</div>
-                <div>
-                  <div className="testimonial-name">Keshav Jangid</div>
-                  <div className="testimonial-title">Founder | Engineer</div>
-                </div>
-              </div>
+      <section className="services" aria-label="How I work and services">
+        <div className="services-inner">
+          <h2 className="services-heading">How I Work</h2>
+          <p className="services-intro">
+            A lightweight, collaborative process — designed for clarity, momentum, and measurable outcomes.
+          </p>
+
+          <div className="process-grid">
+            <article className="process-card">
+              <div className="process-pill">01</div>
+              <h3 className="process-title">Discover</h3>
+              <p className="process-desc">Understand users, business goals, constraints, and current friction.</p>
             </article>
-            <article className="testimonial-card">
-              <p className="testimonial-text">
-                Prachi played a pivotal role across multiple products from research to
-                conceptualization. She turns ideas into visually compelling user-centered designs
-                and brings out the best in people through thoughtful collaboration.
-              </p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar" aria-hidden>PM</div>
-                <div>
-                  <div className="testimonial-name">Princi Malhan</div>
-                  <div className="testimonial-title">Product Manager</div>
-                </div>
-              </div>
+            <article className="process-card">
+              <div className="process-pill">02</div>
+              <h3 className="process-title">Define</h3>
+              <p className="process-desc">Turn insights into clear problem statements, flows, and success metrics.</p>
             </article>
-            <article className="testimonial-card">
-              <p className="testimonial-text">
-                At NOZL Prachi quickly grasped design principles and applied them with clarity and
-                intent. She proactively solved technical challenges, asked the right questions and
-                consistently delivered high-quality user-focused work on time.
-              </p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar" aria-hidden>AS</div>
-                <div>
-                  <div className="testimonial-name">Ashish Singh</div>
-                  <div className="testimonial-title">Quality Analyst</div>
-                </div>
-              </div>
+            <article className="process-card">
+              <div className="process-pill">03</div>
+              <h3 className="process-title">Design</h3>
+              <p className="process-desc">Wireframes to polished UI — with a strong focus on craft and consistency.</p>
             </article>
-            <article className="testimonial-card">
-              <p className="testimonial-text">
-                Prachi brings creativity, initiative and strong collaboration to every project. Her
-                clear communication and problem-solving mindset made a real impact in our
-                cross-functional team. She&apos;s a true asset.
-              </p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar" aria-hidden>SK</div>
-                <div>
-                  <div className="testimonial-name">Sachin Kumar</div>
-                  <div className="testimonial-title">Full Stack Developer</div>
-                </div>
-              </div>
+            <article className="process-card">
+              <div className="process-pill">04</div>
+              <h3 className="process-title">Validate</h3>
+              <p className="process-desc">Iterate with feedback, edge cases, and handoff-ready specs.</p>
             </article>
-            {/* duplicated for seamless loop */}
-            <article className="testimonial-card">
-              <p className="testimonial-text">
-                I was impressed by Prachi&apos;s ability to deal with even the toughest clients —
-                effortlessly. That skill often takes years to develop among consulting professionals,
-                but it seemed to come perfectly naturally to her.
-              </p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar" aria-hidden>KJ</div>
-                <div>
-                  <div className="testimonial-name">Keshav Jangid</div>
-                  <div className="testimonial-title">Founder | Engineer</div>
-                </div>
-              </div>
+          </div>
+
+          <h2 className="services-heading services-heading--secondary">Services</h2>
+          <div className="services-grid">
+            <article className="service-card">
+              <h3 className="service-title">Product UX</h3>
+              <p className="service-desc">User flows, information architecture, and interaction design.</p>
             </article>
-            <article className="testimonial-card">
-              <p className="testimonial-text">
-                Prachi played a pivotal role across multiple products from research to
-                conceptualization. She turns ideas into visually compelling user-centered designs
-                and brings out the best in people through thoughtful collaboration.
-              </p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar" aria-hidden>PM</div>
-                <div>
-                  <div className="testimonial-name">Princi Malhan</div>
-                  <div className="testimonial-title">Product Manager</div>
-                </div>
-              </div>
+            <article className="service-card">
+              <h3 className="service-title">UI Design</h3>
+              <p className="service-desc">Pixel-perfect interfaces with accessible, modern visual language.</p>
             </article>
-            <article className="testimonial-card">
-              <p className="testimonial-text">
-                At NOZL Prachi quickly grasped design principles and applied them with clarity and
-                intent. She proactively solved technical challenges, asked the right questions and
-                consistently delivered high-quality user-focused work on time.
-              </p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar" aria-hidden>AS</div>
-                <div>
-                  <div className="testimonial-name">Ashish Singh</div>
-                  <div className="testimonial-title">Quality Analyst</div>
-                </div>
-              </div>
+            <article className="service-card">
+              <h3 className="service-title">Design Systems</h3>
+              <p className="service-desc">Components, tokens, and guidelines for fast, consistent shipping.</p>
             </article>
-            <article className="testimonial-card">
-              <p className="testimonial-text">
-                Prachi brings creativity, initiative and strong collaboration to every project. Her
-                clear communication and problem-solving mindset made a real impact in our
-                cross-functional team. She&apos;s a true asset.
-              </p>
-              <div className="testimonial-author">
-                <div className="testimonial-avatar" aria-hidden>SK</div>
-                <div>
-                  <div className="testimonial-name">Sachin Kumar</div>
-                  <div className="testimonial-title">Full Stack Developer</div>
-                </div>
-              </div>
+            <article className="service-card">
+              <h3 className="service-title">UX Audit</h3>
+              <p className="service-desc">Actionable improvements to usability, clarity, and conversion.</p>
             </article>
           </div>
         </div>
