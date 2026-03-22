@@ -300,18 +300,23 @@ function App() {
         {/* Hero */}
         <div className="hero">
           <div className="hero-visual">
-            {avatarError ? (
-              <div className="hero-avatar hero-avatar-placeholder" aria-hidden>
-                P
+            <div className="hero-avatar-stack">
+              <div className="hero-avatar-orbit" aria-hidden>
+                <span className="hero-avatar-orbit-dot" />
               </div>
-            ) : (
-              <img
-                src="/image.png"
-                alt="Prachi Sharma"
-                className="hero-avatar"
-                onError={() => setAvatarError(true)}
-              />
-            )}
+              {avatarError ? (
+                <div className="hero-avatar hero-avatar-placeholder" aria-hidden>
+                  P
+                </div>
+              ) : (
+                <img
+                  src="/image.png"
+                  alt="Prachi Sharma"
+                  className="hero-avatar"
+                  onError={() => setAvatarError(true)}
+                />
+              )}
+            </div>
             <div className="hero-speech">You can call me P :)</div>
           </div>
 
@@ -348,19 +353,19 @@ function App() {
         <div className="latest-work-inner">
           <header className="latest-work-header">
             <div className="latest-work-header-top">
-              <div className="latest-work-header-main">
-                <p className="latest-work-eyebrow">
-                  <span className="latest-work-eyebrow-dot" aria-hidden="true" />
-                  Case studies
-                </p>
+              <p className="latest-work-eyebrow">
+                <span className="latest-work-eyebrow-dot" aria-hidden="true" />
+                Case studies
+              </p>
+              <div className="latest-work-heading-row">
                 <h2 className="latest-work-heading">My Latest Work</h2>
-              </div>
-              <div className="latest-work-stat" aria-hidden="true">
-                <span className="latest-work-stat-num">{4 + moreProProjects.length}</span>
-                <span className="latest-work-stat-divider" />
-                <div className="latest-work-stat-copy">
-                  <span className="latest-work-stat-label">pieces</span>
-                  <span className="latest-work-stat-tag">in this showcase</span>
+                <div className="latest-work-stat" aria-hidden="true">
+                  <span className="latest-work-stat-num">{4 + moreProProjects.length}</span>
+                  <span className="latest-work-stat-divider" />
+                  <div className="latest-work-stat-copy">
+                    <span className="latest-work-stat-label">pieces</span>
+                    <span className="latest-work-stat-tag">in this showcase</span>
+                  </div>
                 </div>
               </div>
             </div>
