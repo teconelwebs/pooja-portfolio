@@ -12,6 +12,7 @@ function App() {
   const workSliderLastDragXRef = useRef(0)
   const [workSliderHoverPaused, setWorkSliderHoverPaused] = useState(false)
   const [workSliderDragging, setWorkSliderDragging] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
   const moreProProjects = [
     {
       image: 'website_purgesoft.png',
@@ -97,6 +98,13 @@ function App() {
   const [socialScrollPct, setSocialScrollPct] = useState(0)
   const [socialActive, setSocialActive] = useState(0)
   const [socialWallDragging, setSocialWallDragging] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 360)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     const el = socialWallRef.current
@@ -230,6 +238,12 @@ function App() {
     workSliderLastDragXRef.current = e.clientX
     el.scrollLeft -= dx
     wrapWorkSliderScroll(el)
+  }
+
+  const scrollToTop = () => {
+    const reduce =
+      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
   }
 
   const onWorkSliderPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -868,6 +882,19 @@ function App() {
           </p>
         </div>
       </ScrollReveal>
+
+      <button
+        type="button"
+        className={`back-to-top${showBackToTop ? ' back-to-top--visible' : ''}`}
+        aria-label="Back to top"
+        aria-hidden={!showBackToTop}
+        tabIndex={showBackToTop ? 0 : -1}
+        onClick={scrollToTop}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
     </>
   )
 }
