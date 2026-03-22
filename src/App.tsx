@@ -1,9 +1,76 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
+import { ScrollReveal } from './ScrollReveal'
 import './App.css'
+
+const MY_WORK_AUTO_SCROLL_PX = 32
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [avatarError, setAvatarError] = useState(false)
+  const workSliderRef = useRef<HTMLDivElement>(null)
+  const workSliderDraggingRef = useRef(false)
+  const workSliderLastDragXRef = useRef(0)
+  const [workSliderHoverPaused, setWorkSliderHoverPaused] = useState(false)
+  const [workSliderDragging, setWorkSliderDragging] = useState(false)
+  const moreProProjects = [
+    {
+      image: 'website_purgesoft.png',
+      href: 'https://drive.google.com/drive/folders/18oBwtLnUcOuHvL13MA8jpoSj_3w0Gy-Y',
+      title: 'Website Purgesoft',
+      subtitle: 'Corporate web presence with clear hierarchy and polished UI craft',
+      badge: 'Website',
+    },
+    {
+      image: 'TTI HOTEL.png',
+      href: 'https://drive.google.com/drive/folders/1wzDrvzLo86FTuo5ekwYAH-QJ6h98chrA',
+      title: 'TTI Hotel',
+      subtitle: 'Hospitality-focused layouts for booking and guest experience',
+      badge: 'Hospitality',
+    },
+    {
+      image: 'The Trade Bite.png',
+      href: 'https://drive.google.com/drive/folders/15-pJXa5PF48SSWp9X5mAOEfhdeohgsfr',
+      title: 'The Trade Bite Restaurant Website',
+      subtitle: 'Restaurant site with appetizing visuals and easy navigation',
+      badge: 'Food & Beverage',
+    },
+    {
+      image: 'Magazine.png',
+      href: 'https://drive.google.com/drive/folders/1_scu5lpXSPKN9Bk4pQ1_rIQu6OH5CS-O',
+      title: 'Magazine',
+      subtitle: 'Editorial spreads with strong typography and grid rhythm',
+      badge: 'Editorial',
+    },
+    {
+      image: 'LocalPe  Mockups.png',
+      href: 'https://drive.google.com/drive/folders/1V1JHqjoeAZOduCY29JBKFLiL01JSRisc',
+      title: 'LocalPe Mockups',
+      subtitle: 'High-fidelity product mockups for local discovery experiences',
+      badge: 'Mockups',
+    },
+    {
+      image: 'ChampTeam.png',
+      href: 'https://drive.google.com/drive/folders/1w_8n6uR5JCVcpK67ey-ZO-DuMdMuW1VZ',
+      title: 'ChampTeam',
+      subtitle: 'Team branding and digital assets with bold, energetic visuals',
+      badge: 'Branding',
+    },
+    {
+      image: 'Route 99.png',
+      href: 'https://drive.google.com/drive/folders/1bvJo19ckfm-0slvCOynOn0DIniW-nwET',
+      title: 'Route 99',
+      subtitle: 'Menubook layouts — artboards and print-ready menu spreads',
+      badge: 'Menu Design',
+    },
+    {
+      image: 'VIP Affiliat.png',
+      href: 'https://drive.google.com/file/d/1wJlD5vcIwWH_73fgZW4C1O1r-ha9laAD/view?usp=sharing',
+      title: 'VIP Affiliat',
+      subtitle: 'Affiliate program visuals and promotional layout',
+      badge: 'Affiliate',
+    },
+  ] as const
+
   const workGallery = [
     'work/1663925585011.jpg',
     'work/1663925585040.png',
@@ -20,9 +87,164 @@ function App() {
     'work/Broucher out.jpg',
   ]
 
+  const socialPostGallery = Array.from({ length: 10 }, (_, i) => `post/post${i + 1}.png`)
+
+  const aboutPolaroidGallery = [1, 2, 3, 4, 5, 6, 7].map((n) => `post/post${n}.png`)
+
+  const socialWallRef = useRef<HTMLDivElement>(null)
+  const socialWallDraggingRef = useRef(false)
+  const socialWallLastXRef = useRef(0)
+  const [socialScrollPct, setSocialScrollPct] = useState(0)
+  const [socialActive, setSocialActive] = useState(0)
+  const [socialWallDragging, setSocialWallDragging] = useState(false)
+
+  useEffect(() => {
+    const el = socialWallRef.current
+    if (!el) return
+    const onScroll = () => {
+      const max = el.scrollWidth - el.clientWidth
+      setSocialScrollPct(max <= 0 ? 1 : el.scrollLeft / max)
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    onScroll()
+    return () => {
+      el.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  useEffect(() => {
+    const root = socialWallRef.current
+    if (!root || typeof IntersectionObserver === 'undefined') return
+
+    const cards = root.querySelectorAll<HTMLElement>('[data-social-index]')
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((en) => en.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible?.target) {
+          const idx = Number(visible.target.getAttribute('data-social-index'))
+          if (!Number.isNaN(idx)) setSocialActive(idx)
+        }
+      },
+      { root, rootMargin: '-20% 0px -20% 0px', threshold: [0.35, 0.5, 0.65] }
+    )
+
+    cards.forEach((c) => io.observe(c))
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (mq.matches) return
+
+    let rafId = 0
+    let last = performance.now()
+    let cancelled = false
+
+    const tick = (now: number) => {
+      if (cancelled) return
+      const el = workSliderRef.current
+      if (!el) {
+        rafId = requestAnimationFrame(tick)
+        return
+      }
+
+      const dt = Math.min((now - last) / 1000, 0.1)
+      last = now
+
+      if (!workSliderDraggingRef.current && !workSliderHoverPaused && el.scrollWidth > 0) {
+        const half = el.scrollWidth / 2
+        if (half > 0) {
+          el.scrollLeft += MY_WORK_AUTO_SCROLL_PX * dt
+          if (el.scrollLeft >= half - 0.5) {
+            el.scrollLeft -= half
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(rafId)
+    }
+  }, [workSliderHoverPaused])
+
+  const wrapWorkSliderScroll = (node: HTMLDivElement) => {
+    const half = node.scrollWidth / 2
+    if (half <= 0) return
+    let s = node.scrollLeft
+    while (s < 0) s += half
+    while (s >= half) s -= half
+    node.scrollLeft = s
+  }
+
+  const onSocialWallPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = socialWallRef.current
+    if (!el) return
+    socialWallDraggingRef.current = true
+    setSocialWallDragging(true)
+    socialWallLastXRef.current = e.clientX
+    el.setPointerCapture(e.pointerId)
+  }
+
+  const onSocialWallPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!socialWallDraggingRef.current) return
+    const el = socialWallRef.current
+    if (!el) return
+    const dx = e.clientX - socialWallLastXRef.current
+    socialWallLastXRef.current = e.clientX
+    el.scrollLeft -= dx
+  }
+
+  const onSocialWallPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!socialWallDraggingRef.current) return
+    const el = socialWallRef.current
+    socialWallDraggingRef.current = false
+    setSocialWallDragging(false)
+    if (el?.hasPointerCapture(e.pointerId)) {
+      el.releasePointerCapture(e.pointerId)
+    }
+  }
+
+  const onWorkSliderPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = workSliderRef.current
+    if (!el) return
+    workSliderDraggingRef.current = true
+    setWorkSliderDragging(true)
+    workSliderLastDragXRef.current = e.clientX
+    el.setPointerCapture(e.pointerId)
+  }
+
+  const onWorkSliderPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!workSliderDraggingRef.current) return
+    const el = workSliderRef.current
+    if (!el) return
+    const dx = e.clientX - workSliderLastDragXRef.current
+    workSliderLastDragXRef.current = e.clientX
+    el.scrollLeft -= dx
+    wrapWorkSliderScroll(el)
+  }
+
+  const onWorkSliderPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!workSliderDraggingRef.current) return
+    const el = workSliderRef.current
+    workSliderDraggingRef.current = false
+    setWorkSliderDragging(false)
+    if (el?.hasPointerCapture(e.pointerId)) {
+      el.releasePointerCapture(e.pointerId)
+    }
+  }
+
   return (
     <>
-      <section className="first-section">
+      <ScrollReveal className="first-section">
         {/* Navigation */}
         <nav className="nav">
           <div className="nav-brand">
@@ -33,6 +255,7 @@ function App() {
           <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
             <a href="#about">About</a>
             <a href="#work">Work</a>
+            <a href="#social">Social</a>
             <a href="#chat">Chat</a>
             <a href="#resume">Resume</a>
             <span className="nav-divider" aria-hidden />
@@ -95,13 +318,40 @@ function App() {
             <span>Available for new project</span>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="latest-work" id="work">
+      <ScrollReveal className="latest-work" id="work">
         <div className="latest-work-inner">
-          <h2 className="latest-work-heading">My Latest Work</h2>
+          <header className="latest-work-header">
+            <div className="latest-work-header-top">
+              <div className="latest-work-header-main">
+                <p className="latest-work-eyebrow">
+                  <span className="latest-work-eyebrow-dot" aria-hidden="true" />
+                  Case studies
+                </p>
+                <h2 className="latest-work-heading">My Latest Work</h2>
+              </div>
+              <div className="latest-work-stat" aria-hidden="true">
+                <span className="latest-work-stat-num">{4 + moreProProjects.length}</span>
+                <span className="latest-work-stat-divider" />
+                <div className="latest-work-stat-copy">
+                  <span className="latest-work-stat-label">pieces</span>
+                  <span className="latest-work-stat-tag">in this showcase</span>
+                </div>
+              </div>
+            </div>
+            <p className="latest-work-sub">
+              Figma flows, product UI, and client-ready screens — same eye for hierarchy on every frame.
+            </p>
+          </header>
 
-          <div className="work-grid">
+          <div className="work-showcase">
+            <aside className="work-rail" aria-hidden="true">
+              <span className="work-rail-line" />
+              <span className="work-rail-vert">WORK</span>
+            </aside>
+
+            <div className="work-mosaic">
             <article className="work-card">
               <a
                 className="work-card-link"
@@ -177,24 +427,166 @@ function App() {
                 </p>
               </a>
             </article>
+
+            {moreProProjects.map((project) => (
+              <article key={project.href} className="work-card">
+                <a
+                  className="work-card-link"
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="work-card-image work-card-image--photo">
+                    <img
+                      className="work-card-img"
+                      src={encodeURI(`/more_pro/${project.image}`)}
+                      alt={project.title}
+                      loading="lazy"
+                    />
+                    <div className="work-badge">
+                      <span className="work-badge-label">{project.badge}</span>
+                    </div>
+                  </div>
+                  <h3 className="work-card-title">{project.title}</h3>
+                  <p className="work-card-subtitle">{project.subtitle}</p>
+                </a>
+              </article>
+            ))}
+            </div>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="my-work" aria-label="My Work">
+      <ScrollReveal className="my-work" aria-label="Selected work">
         <div className="my-work-inner">
-          <h2 className="my-work-heading">My Work</h2>
-          <div className="my-work-grid">
+          <h2 className="my-work-heading">Design Snapshots </h2>
+        </div>
+        <div
+          ref={workSliderRef}
+          className={`my-work-slider${workSliderDragging ? ' my-work-slider--dragging' : ''}`}
+          role="region"
+          aria-label="Selected work gallery"
+          onMouseEnter={() => setWorkSliderHoverPaused(true)}
+          onMouseLeave={() => setWorkSliderHoverPaused(false)}
+          onPointerDown={onWorkSliderPointerDown}
+          onPointerMove={onWorkSliderPointerMove}
+          onPointerUp={onWorkSliderPointerUp}
+          onPointerCancel={onWorkSliderPointerUp}
+        >
+          <div className="my-work-track">
             {workGallery.map((src) => (
-              <figure key={src} className="my-work-item">
-                <img className="my-work-img" src={`/${encodeURI(src)}`} alt="" loading="lazy" />
+              <figure key={`m1-${src}`} className="my-work-item">
+                <img
+                  className="my-work-img"
+                  src={`/${encodeURI(src)}`}
+                  alt=""
+                  loading="lazy"
+                  draggable={false}
+                />
+              </figure>
+            ))}
+            {workGallery.map((src) => (
+              <figure
+                key={`m2-${src}`}
+                className="my-work-item my-work-item--marquee-dup"
+                aria-hidden="true"
+              >
+                <img
+                  className="my-work-img"
+                  src={`/${encodeURI(src)}`}
+                  alt=""
+                  loading="lazy"
+                  draggable={false}
+                />
               </figure>
             ))}
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="about-more" id="about">
+      <ScrollReveal className="social-wall" id="social" aria-label="Social media posts">
+        <div className="social-wall-inner">
+          <header className="social-wall-header">
+            <span className="social-wall-eyebrow">Social</span>
+            <h2 className="social-wall-title">Posts &amp; feed art</h2>
+            <p className="social-wall-lede">
+              Scroll sideways through campaign frames — each card sits on a different plane, like prints on a studio wall.
+            </p>
+          </header>
+
+          <div className="social-wall-stage">
+            <span className="social-wall-watermark" aria-hidden="true">
+              FEED
+            </span>
+
+            <div
+              ref={socialWallRef}
+              className={`social-wall-scroll${socialWallDragging ? ' social-wall-scroll--dragging' : ''}`}
+              tabIndex={0}
+              role="region"
+              aria-label="Scrollable social post gallery"
+              onPointerDown={onSocialWallPointerDown}
+              onPointerMove={onSocialWallPointerMove}
+              onPointerUp={onSocialWallPointerUp}
+              onPointerCancel={onSocialWallPointerUp}
+            >
+              <div className="social-wall-track">
+                {socialPostGallery.map((src, i) => (
+                  <figure
+                    key={src}
+                    className={`social-wall-card social-wall-card--${i % 2 === 0 ? 'rise' : 'dip'}`}
+                    data-social-index={i}
+                  >
+                    <div className="social-wall-polaroid">
+                      <div className="social-wall-frame">
+                        <img
+                          src={`/${encodeURI(src)}`}
+                          alt={`Social media design ${i + 1}`}
+                          loading="lazy"
+                          draggable={false}
+                        />
+                      </div>
+                      <figcaption className="social-wall-meta">
+                        <span className="social-wall-meta-num">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="social-wall-meta-dot" aria-hidden="true" />
+                        <span className="social-wall-meta-label">post</span>
+                      </figcaption>
+                    </div>
+                  </figure>
+                ))}
+              </div>
+            </div>
+
+            <div className="social-wall-footer">
+              <div className="social-wall-counter" aria-live="polite">
+                <span className="social-wall-counter-curr">{String(socialActive + 1).padStart(2, '0')}</span>
+                <span className="social-wall-counter-sep">/</span>
+                <span className="social-wall-counter-total">{String(socialPostGallery.length).padStart(2, '0')}</span>
+              </div>
+              <div className="social-wall-progress" aria-hidden="true">
+                <div
+                  className="social-wall-progress-fill"
+                  style={{ width: `${Math.round(socialScrollPct * 1000) / 10}%` }}
+                />
+              </div>
+              <p className="social-wall-hint">Scroll · trackpad · drag</p>
+            </div>
+
+            <div className="social-wall-cta">
+              <a
+                href="https://drive.google.com/drive/folders/1izhALQCJO2xeIqC3il5_HAN7aS5NEvHW"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-wall-more"
+              >
+                View more
+              </a>
+            </div>
+          </div>
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal className="about-more" id="about">
         <div className="about-more-inner">
           <h2 className="about-more-heading">A little more about me</h2>
 
@@ -215,30 +607,65 @@ function App() {
             </p>
           </div>
 
-          <div className="about-photos-row" aria-hidden="true">
-            <div className="about-photo about-photo--warm">
-              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1" /><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /><line x1="6" y1="1" x2="6" y2="4" /><line x1="10" y1="1" x2="10" y2="4" /><line x1="14" y1="1" x2="14" y2="4" /></svg>
+          <div className="about-photo-strip-wrap" aria-hidden="true">
+            <div className="about-photo-strip--desktop">
+              {aboutPolaroidGallery.map((src, i) => (
+                <figure
+                  key={src}
+                  className={`about-polaroid about-polaroid--${i % 2 === 0 ? 'high' : 'low'}`}
+                >
+                  <div className="about-polaroid-frame">
+                    <img
+                      src={encodeURI(`/${src}`)}
+                      alt=""
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </div>
+                </figure>
+              ))}
             </div>
-            <div className="about-photo about-photo--dessert">
-              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" /></svg>
-            </div>
-            <div className="about-photo about-photo--workspace">
-              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
-            </div>
-            <div className="about-photo about-photo--city">
-              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>
-            </div>
-            <div className="about-photo about-photo--watch">
-              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-            </div>
-            <div className="about-photo about-photo--evening">
-              <svg className="about-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z" /></svg>
+            <div className="about-photo-strip--mobile">
+              <div className="about-photo-row">
+                {aboutPolaroidGallery.slice(0, 4).map((src, i) => (
+                  <figure
+                    key={`about-r1-${src}`}
+                    className={`about-polaroid about-polaroid--${i % 2 === 0 ? 'high' : 'low'}`}
+                  >
+                    <div className="about-polaroid-frame">
+                      <img
+                        src={encodeURI(`/${src}`)}
+                        alt=""
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    </div>
+                  </figure>
+                ))}
+              </div>
+              <div className="about-photo-row about-photo-row--bottom">
+                {aboutPolaroidGallery.slice(4, 7).map((src, i) => (
+                  <figure
+                    key={`about-r2-${src}`}
+                    className={`about-polaroid about-polaroid--${i % 2 === 0 ? 'low' : 'high'}`}
+                  >
+                    <div className="about-polaroid-frame">
+                      <img
+                        src={encodeURI(`/${src}`)}
+                        alt=""
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    </div>
+                  </figure>
+                ))}
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="journey" id="resume">
+      <ScrollReveal className="journey" id="resume">
         <div className="journey-inner">
           <h2 className="journey-heading">Experience</h2>
 
@@ -275,9 +702,9 @@ function App() {
             </div>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="education">
+      <ScrollReveal className="education">
         <div className="education-inner">
           <h2 className="education-heading">Education</h2>
           <div className="education-grid">
@@ -293,9 +720,9 @@ function App() {
             </article>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="skills-section">
+      <ScrollReveal className="skills-section">
         <div className="skills-inner">
           <h2 className="skills-heading">Skills</h2>
           <div className="skills-grid">
@@ -331,9 +758,9 @@ function App() {
             </div>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="services" aria-label="How I work and services">
+      <ScrollReveal className="services" aria-label="How I work and services">
         <div className="services-inner">
           <h2 className="services-heading">How I Work</h2>
           <p className="services-intro">
@@ -383,9 +810,9 @@ function App() {
             </article>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="catch-up" id="chat">
+      <ScrollReveal className="catch-up" id="chat">
         <div className="catch-up-inner">
           <h2 className="catch-up-heading">Let&apos;s catch up</h2>
           <p className="catch-up-intro">
@@ -423,9 +850,9 @@ function App() {
             </a>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <footer className="site-footer">
+      <ScrollReveal as="footer" className="site-footer">
         <div className="site-footer-inner">
           <p className="site-footer-copy">
             Copyright © 2025 Prachi Sharma. All rights reserved.
@@ -440,7 +867,7 @@ function App() {
             <a href="https://medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
           </p>
         </div>
-      </footer>
+      </ScrollReveal>
     </>
   )
 }
