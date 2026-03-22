@@ -244,7 +244,7 @@ function App() {
 
   return (
     <>
-      <ScrollReveal className="first-section">
+      <section className="first-section">
         {/* Navigation */}
         <nav className="nav">
           <div className="nav-brand">
@@ -318,7 +318,7 @@ function App() {
             <span>Available for new project</span>
           </div>
         </div>
-      </ScrollReveal>
+      </section>
 
       <ScrollReveal className="latest-work" id="work">
         <div className="latest-work-inner">

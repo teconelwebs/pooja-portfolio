@@ -7,8 +7,8 @@ type ScrollRevealProps = {
 } & HTMLAttributes<HTMLElement>
 
 /**
- * Framer-style scroll entrance: fade + slight translateY when the block enters the viewport.
- * English: scroll reveal / fade-up / viewport entrance animation.
+ * Whole-section fade-up: the entire <section> / <footer> animates as one block (opacity + translateY)
+ * when it enters the viewport.
  */
 export function ScrollReveal({ as = 'section', className, children, ...rest }: ScrollRevealProps) {
   const ref = useRef<HTMLElement | null>(null)

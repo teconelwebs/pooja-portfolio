@@ -1,25 +1,49 @@
-/* Scroll reveal = viewport fade-up (Framer-style entrance). Respects prefers-reduced-motion in ScrollReveal.tsx */
+/* Whole-section fade-up: one motion per section when it enters the viewport (ScrollReveal.tsx) */
 .scroll-reveal {
   opacity: 0;
   transform: translate3d(0, 3rem, 0);
-  transition:
-    opacity 0.92s cubic-bezier(0.16, 1, 0.32, 1),
-    transform 0.92s cubic-bezier(0.16, 1, 0.32, 1);
-  will-change: opacity, transform;
+  backface-visibility: hidden;
 }
 
 .scroll-reveal.scroll-reveal--visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+  animation: sectionFadeUp 1s cubic-bezier(0.16, 1, 0.32, 1) forwards;
+}
+
+@keyframes sectionFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 3rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal {
     opacity: 1;
     transform: none;
-    transition: none;
-    will-change: auto;
+    animation: none;
   }
+
+  .scroll-reveal.scroll-reveal--visible {
+    animation: none;
+  }
+
+  .latest-work.scroll-reveal {
+    transform: none;
+  }
+}
+
+/* Second section (My Latest Work): same fade-up as hero — uses heroEnterFadeUp below */
+.latest-work.scroll-reveal {
+  transform: translate3d(0, 3.5rem, 0);
+}
+
+.latest-work.scroll-reveal.scroll-reveal--visible {
+  animation: heroEnterFadeUp 1.2s cubic-bezier(0.16, 1, 0.32, 1) forwards;
 }
 
 /* First section - Hero for Prachi Sharma */
@@ -119,7 +143,19 @@
   height: 24px;
 }
 
-/* ----- Hero ----- */
+/* ----- Hero ----- (fade-up on load only — nav above stays static) */
+@keyframes heroEnterFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 3.5rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .hero {
   flex: 1;
   display: flex;
@@ -127,6 +163,16 @@
   align-items: center;
   text-align: center;
   max-width: 560px;
+  animation: heroEnterFadeUp 1.2s cubic-bezier(0.16, 1, 0.32, 1) forwards;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .hero-visual {
@@ -604,7 +650,7 @@
 }
 
 .work-card-link:hover .work-card-image {
-  transform: translateY(-4px) rotate(0deg) scale(1.01);
+  transform: translateY(-4px) scale(1.01);
   box-shadow:
     0 28px 56px rgba(15, 23, 42, 0.16),
     0 0 0 1px rgba(255, 255, 255, 0.5) inset;
@@ -634,6 +680,7 @@
     0 1px 0 rgba(255, 255, 255, 0.55) inset,
     0 12px 40px rgba(15, 23, 42, 0.1),
     0 0 0 1px rgba(255, 255, 255, 0.35);
+  transform: none;
 }
 
 .work-card-image::before {
@@ -672,22 +719,6 @@
 .work-card-link:hover .work-card-image::after {
   opacity: 1;
   transform: translateY(0);
-}
-
-.work-card:nth-child(4n + 1) .work-card-image {
-  transform: rotate(-0.65deg);
-}
-
-.work-card:nth-child(4n + 2) .work-card-image {
-  transform: rotate(0.5deg);
-}
-
-.work-card:nth-child(4n + 3) .work-card-image {
-  transform: rotate(-0.45deg);
-}
-
-.work-card:nth-child(4n + 4) .work-card-image {
-  transform: rotate(0.55deg);
 }
 
 .work-card-image--photo {
@@ -846,13 +877,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-card:nth-child(4n + 1) .work-card-image,
-  .work-card:nth-child(4n + 2) .work-card-image,
-  .work-card:nth-child(4n + 3) .work-card-image,
-  .work-card:nth-child(4n + 4) .work-card-image {
-    transform: none;
-  }
-
   .work-card-link:hover .work-card-image {
     transform: translateY(-2px);
   }
