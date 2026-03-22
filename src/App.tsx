@@ -4,6 +4,11 @@ import './App.css'
 
 const MY_WORK_AUTO_SCROLL_PX = 32
 
+const LINKEDIN_PROFILE_URL =
+  'https://www.linkedin.com/in/prachisharma909?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app'
+
+const NAUKRI_URL = 'https://www.naukri.com'
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [avatarError, setAvatarError] = useState(false)
@@ -323,9 +328,14 @@ function App() {
           </p>
           <p className="hero-location">Vaishali Nagar, Jaipur, Rajasthan</p>
 
-          <button type="button" className="hero-cta">
-            Let's Catch Up
-          </button>
+          <a
+            href={LINKEDIN_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-cta"
+          >
+            Let&apos;s Catch Up
+          </a>
 
           <div className="hero-availability">
             <span className="hero-availability-dot" aria-hidden />
@@ -869,16 +879,12 @@ function App() {
       <ScrollReveal as="footer" className="site-footer">
         <div className="site-footer-inner">
           <p className="site-footer-copy">
-            Copyright © 2025 Prachi Sharma. All rights reserved.
+            Copyright © 2026 Prachi Sharma. All rights reserved.
           </p>
           <p className="site-footer-links">
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">Linkedin</a>
+            <a href={LINKEDIN_PROFILE_URL} target="_blank" rel="noopener noreferrer">Linkedin</a>
             <span className="site-footer-dot" aria-hidden>·</span>
-            <a href="https://behance.net" target="_blank" rel="noopener noreferrer">Behance</a>
-            <span className="site-footer-dot" aria-hidden>·</span>
-            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a>
-            <span className="site-footer-dot" aria-hidden>·</span>
-            <a href="https://medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
+            <a href={NAUKRI_URL} target="_blank" rel="noopener noreferrer">Naukri</a>
           </p>
         </div>
       </ScrollReveal>
